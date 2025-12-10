@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine?</title>
+    <link rel="stylesheet" href="code.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="huge-heart"></div> <!-- Huge sparkling heart outline in background -->
+    <div id="heartsContainer"></div> <!-- Container for falling hearts -->
+    <div id="cursor">❤️</div> <!-- Simple heart emoji cursor -->
+    <div id="loveExplosion">
+        <canvas id="fireworkCanvas"></canvas>
+    </div> <!-- Container for heart explosion animation -->
+    <div class="container">
+        <h1>Hey 🍎, I Have Something to Ask...</h1>
+        <p>You make ordinary days feel magical.
+Will you be mine and let’s write our sweetest memories together?!!</p>
+
+        <p>Will you be my 75% for rest of my life?</p>
+        <div class="buttons">
+            <button onclick="showSurprise()">Yes! 💖</button>
+            <button id="rejectBtn">No 🙂‍↔️</button>
+        </div>
+        <div id="surprise">
+            <p>  💗 I love you too!💗 </p>
+            <!-- Optional: Embed a romantic song -->
+            <audio id="loveSong" src="forher.mp3" style="display: none;"></audio>
+            <a href="https://www.instagram.com/nisan_080?igsh=MndvZHBmeXBpdnlk" target="_blank" class="insta-link"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

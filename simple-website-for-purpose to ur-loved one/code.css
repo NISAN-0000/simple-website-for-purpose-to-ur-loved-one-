@@ -1,0 +1,288 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+
+/* Optimize animations for performance */
+body, .container, .huge-heart, .falling-heart {
+    will-change: transform, opacity; /* Hint browser for smoother animations */
+}
+
+/* Improve text readability */
+html {
+    cursor: none;
+    height: 100%;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff, #ff00ff, #00ffff, #ffff00);
+    background-size: 400% 400%;
+    animation: rgbShift 10s ease-in-out infinite;
+    will-change: background-position;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    overflow-x: hidden;
+    cursor: none;
+    position: relative;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    perspective: 1000px;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+@keyframes rgbShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Huge sparkling heart outline in background */
+.huge-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vw;
+    height: 70vh;
+    background: transparent;
+    border: 5px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: heartSparkle 3s ease-in-out infinite;
+    z-index: -1;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+@keyframes heartSparkle {
+    0%, 100% { border-color: rgba(255, 255, 255, 0.5); box-shadow: 0 0 20px rgba(255, 255, 255, 0.7); }
+    50% { border-color: rgba(255, 255, 255, 1); box-shadow: 0 0 40px rgba(255, 255, 255, 1); }
+}
+
+/* Container for falling hearts to prevent scrollbar jitter */
+#heartsContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Falling hearts animation */
+.falling-heart {
+    position: absolute;
+    font-size: 24px;
+    color: #ff0000; /* Red hearts */
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.7); /* More transparent for glassmorphism */
+    backdrop-filter: blur(12px); /* Glass blur effect */
+    -webkit-backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    animation: fadeIn 2s ease-in;
+    transform: translateZ(0); /* Enable hardware acceleration for smoother animations */
+    position: relative;
+    z-index: 1; /* Above background heart */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    color: #d81b60;
+    font-weight: 700;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+img:hover {
+    transform: scale(1.05) rotate(2deg); /* Zoom and tilt on hover/touch */
+    filter: brightness(1.1);
+}
+
+p {
+    transition: transform 0.3s ease;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+p:hover {
+    transform: translateX(5px); /* Wiggle effect */
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+button {
+    background: linear-gradient(135deg, #ff6b6b, #ff4081);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: none; /* Custom cursor instead */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+}
+
+#rejectBtn {
+    background: linear-gradient(135deg, #555, #777);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative; /* Needed for movement */
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05); /* Bounce up */
+    box-shadow: 0 8px 25px rgba(255, 64, 129, 0.6);
+}
+
+#rejectBtn:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ff4081;
+    animation: slideIn 1s ease-out;
+    position: relative; /* For absolute positioning of children */
+    padding-bottom: 40px; /* Make space for the icon */
+}
+
+.insta-link {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    font-size: 24px;
+    color: #fff;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    cursor: none; /* Keep custom cursor */
+}
+
+.insta-link:hover {
+    transform: scale(1.1);
+}
+
+@keyframes slideIn {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Custom cursor */
+#cursor {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    font-size: 24px;
+    color: #ff4081;
+    pointer-events: none;
+    z-index: 9999;
+    animation: cursorPulse 1s infinite;
+    transition: transform 0.1s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes cursorPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+iframe {
+    margin-top: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Focus styles for accessibility (e.g., keyboard navigation) */
+button:focus, img:focus {
+    outline: 3px solid #ff4081; /* Visible focus ring */
+    outline-offset: 4px;
+}
+
+/* Reduce motion for users who prefer it (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important; /* Disable animations */
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* Dark mode for the firework effect */
+body.dark-mode {
+    background: #000 !important;
+    animation: none !important; /* Stop RGB animation */
+}
+
+/* Sparkling Heart Explosion Animation */
+#loveExplosion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0; /* Behind container */
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+
+#loveExplosion.active {
+    opacity: 1;
+}
+
+#loveExplosion canvas {
+    width: 100%;
+    height: 100%;
+}
